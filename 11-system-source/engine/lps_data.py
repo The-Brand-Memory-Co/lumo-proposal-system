@@ -1,0 +1,135 @@
+"""Sample data for the system boards: the Air NZ sample brief pack and story (engine/runs/airnz).
+Every figure here is in the pack. Status 'sample' figures are flagged on the slides that use them."""
+import json
+
+PACK = json.load(open('/home/claude/skill/lumo-proposal/engine/runs/airnz/brief_pack.json'))
+N = {k: v["display"] for k, v in PACK["numbers"].items()}
+
+ROAD = "/_blob/f0b3db7d55fe9db7c4a1082316a885b7"     # Rongotai In, now boarding, illustrative ad
+ROAD2 = "/_blob/a0d73d0f8f3ae6aecf340d8825592384"    # Remuera, book summer, illustrative ad
+HOME = "/_blob/8264c54c88b7aec6e710257267d7cfc0"     # Grey Lynn In, welcome home, illustrative ad
+POS = {ROAD: "47% 38%", ROAD2: "65% 43%", HOME: "28% 32%"}
+
+DECK = "Air New Zealand · summer"
+D = dict(
+    client="Air New Zealand",
+    title="Summer's boarding.",
+    title_lines=["Summer's", "boarding."],
+    cover_meta=[("For", "Air New Zealand"), ("Flight", "29 Nov to 9 Jan"), ("Screens", "Eight, three cities"), ("Date", "2 December 2026")],
+    sub="Eight screens in three cities become departures boards, 29 November to 9 January, $40,000 net.",
+    argument="Your busiest day in the air is the busiest day on our roads, so every screen becomes a departures board.",
+    spine=[("The problem", "Summer bookings are won in a few weeks before Christmas."),
+           ("We noticed", "The busiest day in the air is the busiest day on the road."),
+           ("So", "Every screen becomes a departures board."),
+           ("It buys", f"{N['sample_reach']} adults, about {N['sample_freq']} times each."),
+           ("The ask", "Hold the screens by 25 November.")],
+    heard="You want summer booked, and booked with you.",
+    reading="Summer bookings are won in a few weeks before Christmas. Be on the road while people decide, and loudest as they leave.",
+    tiles=[("Goal", "Drive summer bookings", "Domestic flights, booked with Air NZ."),
+           ("Audience", "Adults 25+ who travel", "Auckland, Wellington, Christchurch."),
+           ("Budget", N["budget"], "Net media, NZD ex GST."),
+           ("Flight", "29 Nov to 9 Jan", "Dark over the break.")],
+    insight="Your busiest day in the air is our busiest day on the road.",
+    their=(N["anz_peak_day"], "travellers expected on Air New Zealand's busiest domestic day last summer, the Friday before Christmas."),
+    ours=(N["getaway_top5"], "on Lumo's top five screens that same Friday, against a normal Friday."),
+    changes="Spend builds to Getaway Friday, and the airport road is held for the whole flight.",
+    shape_head="Summer peaks before Christmas, then rests.",
+    periods=[("1 to 24 Dec", 101, "Whole network, per day"), ("25 and 26 Dec", 52, "Whole network, per day"),
+             ("Week of 29 Dec", 68, "Auckland and Christchurch"), ("1 to 15 Jan", 80, "About 4 in 5 trips")],
+    pins=[("Black Friday", N["bf_top5"]), ("Getaway Friday", N["getaway_top5"]), ("Getaway midweek", N["getaway_midweek_top5"])],
+    idea="Every screen becomes a departures board.",
+    idea_line="Book summer, then now boarding, then welcome home. One booking switches the board by date across three cities, so the message moves with the trip.",
+    board=[("QUEENSTOWN", "BOARDING"), ("NELSON", "BOARDING"), ("NAPIER", "BOARDING"), ("DUNEDIN", "ON TIME"), ("TAURANGA", "ON TIME")],
+    phases=[("Book summer", "From 29 Nov", "Summer's boarding soon.", ROAD2, "Remuera"),
+            ("Now boarding", "From 18 Dec", "Now boarding: summer.", ROAD, "Rongotai In"),
+            ("Welcome home", "From 3 Jan", "Kia ora. Welcome home.", HOME, "Grey Lynn In")],
+    picture="And it welcomes people home.",
+    where="It starts on the airport road and heads out.",
+    where_rule="The airport road is held in Wellington for the whole flight. Every other screen is ranked by the High Affluence index, the closest stand-in for people who fly.",
+    markets=PACK["map"],
+    close_to="The last screens before the flight.",
+    km=N["rongotai_airport_km"], bf=N["rongotai_bf"],
+    when="Spend builds to Getaway Friday, then rests.",
+    timeline=[("Book summer", "2026-11-29", "2026-12-17", True, "Booking weeks"), ("Now boarding", "2026-12-18", "2026-12-24", True, "Getaway week"),
+              ("The break", "2026-12-25", "2027-01-02", False, ""), ("Welcome home", "2027-01-03", "2027-01-09", True, "Flying home")],
+    marks=[("2026-11-29", "Book summer live", False), ("2026-12-18", "Getaway Friday", True), ("2027-01-03", "Welcome home live", False)],
+    weight="79% of the budget lands before Christmas.",
+    weeks=[(w["label"], w["spend"], ph, w["traffic"]) for w, ph in zip(PACK["plan"]["weeks"], ["Book summer", "Book summer", "Getaway Friday", "Now boarding", "The break", "Welcome home"])],
+    buys=f"{N['budget']} reaches {N['sample_reach']} adults.",
+    reach=N["sample_reach"], freq=N["sample_freq"], imp=N["tot_imp"], cpm=N["eff_cpm"],
+    cities=[("Auckland", 4), ("Wellington", 2), ("Christchurch", 2)],
+    options=[("Core", N["opt_core_screens"], N["opt_core_imp"], N["opt_core_net"], False),
+             ("Recommended", N["opt_rec_screens"], N["opt_rec_imp"], N["opt_rec_net"], True),
+             ("Stretch", N["opt_stretch_screens"], N["opt_stretch_imp"], N["opt_stretch_net"], False)],
+    close="Ask us anything.",
+    close_line="Another city, more weight on Getaway Friday, different dates: tell us and we will rework the plan.",
+    answer_screen="Rongotai In", answer_dates="29 Nov to 9 Jan", answer_price=N["s_rongotaiin_net"], answer_imp=N["s_rongotaiin_imp"],
+    ranked=sorted([("Tuam St", 204), ("Grey Lynn In", 201), ("Grey Lynn Out", 201), ("Moorhouse In", 201), ("Remuera", 173),
+                   ("Ellerslie", 166), ("Rongotai Out", 127), ("Rongotai In", 119)], key=lambda r: -r[1]),
+    split=[("Auckland", 173, "173k"), ("Christchurch", 102, "102k"), ("Wellington", 57, "57k")],
+    lifts=[("Te Rapa South", 42), ("Getaway Friday, top five", 38), ("Black Friday, top five", 33), ("Moorhouse In", 30), ("Getaway midweek, top five", 29), ("Rongotai In", 19)],
+)
+SRC = dict(
+    insight="Source: Air New Zealand newsroom, 16 Dec 2025 · Lumo traffic counts, last summer",
+    shape="Source: Lumo traffic counts, last summer, against a normal November · Pins: top five screens against a normal day",
+    idea="Screen lines are ours, to show the idea · Illustrative ad",
+    where="Source: Lumo site coordinates · knOOH High Affluence index · Context points are public locations",
+    close_to="Source: Lumo traffic counts, last summer · Straight-line distance from Lumo site coordinates",
+    when="Source: the plan · Creative due 3 working days before each go-live",
+    weight="Source: Lumo traffic counts, last summer, index against a normal week · Spend from the plan, NZD ex GST",
+    buys="Source: Lumo audience estimates (knOOH) · Reach, frequency and CPM are sample until Lumo prices the schedule",
+    options="Source: Lumo audience estimates (knOOH) · Prices are sample until Lumo prices the schedule",
+    proof="Template · fills from the proof pack · only results cleared for client use",
+    heard="Sample brief: budget and dates are invented for testing",
+    summary="Reach, frequency and hold date are sample",
+    answer="Price and impressions are sample until Lumo prices the schedule",
+)
+
+# ------------------------------------------------------------------ round 5 data (all from the pack)
+_MK = {s["key"]: m["market"] for m in PACK["map"] for s in m["screens"]}
+_NM = {s["key"]: s["name"] for m in PACK["map"] for s in m["screens"]}
+SCREENS = [dict(key=k, name=_NM[k], market=_MK[k], ha=N[f"s_{k}_ha"], ap=N[f"s_{k}_ap25wk"], imp=N[f"s_{k}_imp"], net=N[f"s_{k}_net"],
+                moment=N.get(f"s_{k}_moment")) for k in _NM]
+D.update(
+    agenda=[("01", "The moment", "What we heard, and what the road tells us about summer."),
+            ("02", "The idea", "Every screen becomes a departures board."),
+            ("03", "The plan", "Where, when and why there."),
+            ("04", "What it buys", "Reach, options, measurement and next steps.")],
+    statement=D["spine"][0][1],
+    statement_line="Be on the road while people decide, and loudest as they leave.",
+    sites=[dict(name="Rongotai In", market="Wellington", photo=ROAD, pos=POS[ROAD], s="rongotaiin"),
+           dict(name="Remuera", market="Auckland", photo=ROAD2, pos=POS[ROAD2], s="remuera"),
+           dict(name="Grey Lynn In", market="Auckland", photo=HOME, pos=POS[HOME], s="greylynnin")],
+    closeup="Wellington", closeup_focus=("Rongotai In", "Wellington Airport"),
+    closeup_head="In Wellington, the last screens before the airport.",
+    ranking_head="Every screen sits well above average for the people who fly.",
+    audience_head="84% of the people passing are adults 25+.",
+    split_head="Auckland carries the most audience, so it carries the most money.",
+    markets_detail=[("Auckland", N["m_auckland_n"], N["m_auckland_aud"], N["m_auckland_idx"], N["m_auckland_net"]),
+                    ("Christchurch", N["m_christchurch_n"], N["m_christchurch_aud"], N["m_christchurch_idx"], N["m_christchurch_net"]),
+                    ("Wellington", N["m_wellington_n"], N["m_wellington_aud"], N["m_wellington_idx"], N["m_wellington_net"])],
+    scale_head="Eight of 105 roadside screens, chosen for one trip.",
+    formats_head="One idea, built for every screen shape.",
+    calendar_head="Six weeks, four moves, one dark week.",
+    measure_head="Prove it worked, with a study that runs alongside.",
+    uplifts=[("Web uplift", N["price_web"], f"Minimum reach {N['web_min_reach']}"), ("Footfall uplift", N["price_footfall"], f"Minimum reach {N['uplift_min_reach']}"),
+             ("Brand uplift, light", N["price_brand_light"], f"Minimum reach {N['uplift_min_reach']}")],
+    dynamic=N["dynamic_build"],
+    next_head="From yes to the first board in four days.",
+    schedule_head="The schedule, screen by screen.",
+    quote="[A line from a client who ran something like this, in their words.]",
+    quote_by="[Name, role, company] · cleared for use [date]",
+)
+SRC.update(
+    map="Source: Lumo site coordinates · " + "Map data © OpenStreetMap contributors, OpenMapTiles, OpenFreeMap",
+    ranking="Source: knOOH audience exports · High Affluence index, 100 = average",
+    audience="Source: knOOH audience exports, adults 25+ share of impressions by screen",
+    split="Source: knOOH weekly target impressions by market · Net by market is sample",
+    scale="Source: Lumo roadside network in the audience exports",
+    formats="Illustrative creative: the lines are ours · Screen shapes from Lumo's network",
+    calendar="Source: the plan · Last summer's lifts on Lumo's top five screens",
+    measure="Source: Lumo uplift pricing, ex GST · Live dynamic build is sample",
+    next="Source: the plan · Hold date is sample",
+    schedule="Source: knOOH, Lumo traffic counts · Net per screen is sample until Lumo prices the schedule",
+    quote="Template · fills from the proof pack · only quotes cleared for use",
+)

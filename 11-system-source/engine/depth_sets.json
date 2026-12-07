@@ -1,0 +1,9 @@
+{
+ "version": "1.3",
+ "note": "Slide types by depth, in deck order. Numbers are LPS v1.3 slide types (lps_v13.TYPES). Every depth also ships onepager (A2) and schedule (A1). A slide whose brief pack fields are missing is dropped, never drawn with a placeholder.",
+ "answer": {"slides": ["cover", "answer", "also", "close"], "alt_short": ["cover-ask", "also", "close"]},
+ "lean": {"slides": ["cover", "heard", "insight", "idea", "formats", "where", "buys", "close"]},
+ "standard": {"slides": ["cover", "heard", "insight", "shape", "idea", "formats", "where", "when", "buys", "options", "specs", "next", "close"]},
+ "in_depth": {"slides": ["cover", "agenda", "chapter", "heard", "statement", "insight", "shape", "audience", "chapter", "idea", "territories", "triptych", "picture", "formats", "specs", "chapter", "calendar", "where", "closeup", "poi", "close-to", "sites", "ranking", "split", "when", "weight", "buying", "chapter", "buys", "options", "proof", "quote", "measure", "summary", "next", "close"]},
+ "always": ["onepager", "schedule"]
+}

@@ -1,0 +1,73 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "lumo/brief_pack/1.0",
+ "title": "Lumo brief pack v1.0",
+ "description": "Everything the proposal engine needs, delivered by the brief pack stage. The engine never asks for more: a field it needs and cannot find becomes a dropped slide or a flag, never a guess. Words that a client will read are not in here: the story stage writes them.",
+ "type": "object",
+ "required": ["pack", "request", "meta", "numbers", "sources", "plan", "map", "evidence", "signals", "assets", "gaps"],
+ "properties": {
+  "pack": {
+   "type": "object", "required": ["version", "id", "made", "status"],
+   "properties": {
+    "version": {"const": "1.0"},
+    "id": {"type": "string", "pattern": "^[a-z0-9_]+$"},
+    "made": {"type": "string", "format": "date"},
+    "status": {"enum": ["ready", "incomplete"], "description": "incomplete: the pack stage could not fill a required source. The engine still runs and lists what is missing."},
+    "test_fixture": {"type": "boolean", "description": "True for packs built from sample or past briefs to test the engine. Never sent."}
+   }
+  },
+  "request": {
+   "type": "object",
+   "description": "The brief as Lumo received it, field for field with the agency brief form. Facts only, no interpretation.",
+   "required": ["kind", "received", "from", "client", "campaign", "objective", "audience", "markets", "budget", "flights", "buy_type", "creative", "source"],
+   "properties": {
+    "kind": {"enum": ["brief", "booking", "proactive", "renewal"], "description": "How it arrived. brief: an agency brief form or email asking for a response. booking: a request for named screens or a price. proactive: Lumo is pitching unasked. renewal: an always-on or annual deal coming up."},
+    "received": {"type": "string", "format": "date"},
+    "due": {"type": ["string", "null"], "format": "date"},
+    "from": {"type": "object", "required": ["agency", "person", "role"], "properties": {
+     "agency": {"type": ["string", "null"]}, "person": {"type": ["string", "null"]},
+     "role": {"enum": ["trader", "planner", "client", "unknown"]},
+     "forwarded_to_client": {"type": ["boolean", "null"], "description": "Whether the brief says the response goes to the client. null when it does not say."}}},
+    "client": {"type": "string"}, "brand": {"type": ["string", "null"]}, "campaign": {"type": "string"},
+    "about": {"type": ["string", "null"], "description": "The brief's own description of the campaign, as written."},
+    "objective": {"type": "string"},
+    "kpis": {"type": "array", "items": {"type": "string"}},
+    "audience": {"type": "object", "required": ["overall"], "properties": {"overall": {"type": "string"}, "core": {"type": ["string", "null"]}, "trading": {"type": ["string", "null"]}}},
+    "markets": {"type": "array", "minItems": 1, "items": {"type": "object", "required": ["name"], "properties": {"name": {"type": "string"}, "priority": {"type": ["integer", "null"]}}}},
+    "budget": {"type": "object", "required": ["type", "options"], "properties": {
+     "type": {"enum": ["fixed", "options", "open", "range"]},
+     "options": {"type": "array", "items": {"type": "object", "required": ["net"], "properties": {"label": {"type": "string"}, "net": {"type": ["number", "null"]}}}},
+     "currency": {"const": "NZD"}, "basis": {"type": "string", "description": "e.g. net media, ex GST, production excluded"}}},
+    "flights": {"type": "array", "minItems": 1, "items": {"type": "object", "required": ["start", "end"], "properties": {"start": {"type": "string", "format": "date"}, "end": {"type": "string", "format": "date"}, "label": {"type": "string"}}}},
+    "formats": {"type": "array", "items": {"type": "string"}},
+    "buy_type": {"enum": ["share_of_time", "direct_impression_buy", "either", "unstated"]},
+    "creative": {"type": "object", "required": ["status"], "properties": {"status": {"enum": ["none", "in_progress", "finished"]}, "notes": {"type": ["string", "null"]}, "files": {"type": "array"}}},
+    "must_include": {"type": "array", "items": {"type": "string"}, "description": "What your response must include, as written"},
+    "mandatories": {"type": "array", "items": {"type": "string"}},
+    "asa": {"type": ["string", "null"]},
+    "confidential": {"type": "boolean"},
+    "code_name": {"type": ["string", "null"]},
+    "source": {"type": "string", "description": "id in sources"}
+   }
+  },
+  "meta": {"type": "object", "required": ["client", "ref", "flight_start", "flight_end", "audience_label", "rank_label"], "description": "Labels the renderer prints. Made by the planner."},
+  "numbers": {"type": "object", "description": "Every figure any slide may show. Copy refers to them only as {{key}}.",
+   "additionalProperties": {"type": "object", "required": ["value", "display", "source", "status"],
+    "properties": {"value": {}, "display": {"type": "string"}, "source": {"type": "string"}, "status": {"enum": ["brief", "measured", "sample", "estimate", "derived", "client", "public", "process", "verified", "confirmed"]}, "note": {"type": "string"}}}},
+  "sources": {"type": "object", "additionalProperties": {"type": "object", "required": ["label"], "properties": {"label": {"type": "string"}, "date": {"type": ["string", "null"]}, "client_safe": {"type": "boolean"}}}},
+  "plan": {"type": "object", "required": ["phases", "weeks", "lines"], "description": "The planner's output: phases, weeks, screen lines, daily traffic index, marks."},
+  "options": {"type": ["object", "null"]}, "upsell": {"type": ["object", "null"]}, "upsell_why": {"type": ["string", "null"]},
+  "map": {"type": "array", "description": "Screens by market with coordinates."},
+  "evidence": {"type": "array", "description": "Research findings about the client and category, each with a source.",
+   "items": {"type": "object", "required": ["id", "claim", "source"], "properties": {"id": {"type": "string"}, "claim": {"type": "string"}, "source": {"type": "string"}, "use": {"type": "string"}}}},
+  "signals": {"type": "array", "description": "Candidate signal pairs from the signal agent: their fact, a Lumo fact, the line that joins them, scored. The engine picks one as the platform.",
+   "items": {"type": "object", "required": ["id", "client_signal", "lumo_signal", "joining_line", "status"]}},
+  "assets": {"type": "object", "required": ["skin", "shots"], "properties": {
+   "skin": {"type": "string", "description": "The client's co-brand skin id, or lumo"},
+   "shots": {"type": "object", "description": "Site photos with ads composited, keyed SCREEN:phase"},
+   "ads": {"type": "object"}}},
+  "poi": {"type": ["object", "null"]},
+  "proof": {"type": "array", "description": "Past Lumo results that could be shown. Only status cleared may reach a client."},
+  "gaps": {"type": "array", "items": {"type": "string"}, "description": "What the pack stage could not get, in plain words"}
+ }
+}

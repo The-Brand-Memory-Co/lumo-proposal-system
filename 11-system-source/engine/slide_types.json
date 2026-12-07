@@ -1,0 +1,355 @@
+[
+ {
+  "num": "01",
+  "slug": "cover",
+  "beat": "open",
+  "name": "Cover",
+  "template": "s_cover",
+  "slots": "title, sub, client, flight, shot"
+ },
+ {
+  "num": "02",
+  "slug": "cover-ask",
+  "beat": "open (answer)",
+  "name": "Cover with the ask",
+  "template": "s_cover_ask",
+  "slots": "screen, dates, impressions, net, hold date, shot"
+ },
+ {
+  "num": "03",
+  "slug": "agenda",
+  "beat": "(long form)",
+  "name": "Agenda",
+  "template": "s_agenda",
+  "slots": "chapters[4]{num, title, line}"
+ },
+ {
+  "num": "04",
+  "slug": "chapter",
+  "beat": "(long form)",
+  "name": "Chapter",
+  "template": "s_chapter",
+  "slots": "number, name, title"
+ },
+ {
+  "num": "05",
+  "slug": "heard",
+  "beat": "heard",
+  "name": "We heard",
+  "template": "v_heard",
+  "slots": "playback.headline, reading, tiles[4]"
+ },
+ {
+  "num": "06",
+  "slug": "statement",
+  "beat": "heard 2",
+  "name": "Statement",
+  "template": "s_statement",
+  "slots": "line, sub"
+ },
+ {
+  "num": "07",
+  "slug": "insight",
+  "beat": "insight",
+  "name": "Insight",
+  "template": "v_insight",
+  "slots": "headline, their{fig,text}, lumo{fig,text}, plan_effect"
+ },
+ {
+  "num": "08",
+  "slug": "shape",
+  "beat": "insight 2",
+  "name": "Data story",
+  "template": "v_shape",
+  "slots": "headline, periods[], pins[3]"
+ },
+ {
+  "num": "09",
+  "slug": "idea",
+  "beat": "idea",
+  "name": "Idea",
+  "template": "s_idea",
+  "slots": "headline, line, device, shot"
+ },
+ {
+  "num": "10",
+  "slug": "territories",
+  "beat": "idea options",
+  "name": "Three territories",
+  "template": "s_territories",
+  "slots": "ideas[3]{id, line, tied_to, dooh_only, picked}"
+ },
+ {
+  "num": "11",
+  "slug": "triptych",
+  "beat": "idea 2",
+  "name": "Idea over time",
+  "template": "s_triptych",
+  "slots": "phases[3]{name, golive, line, shot}"
+ },
+ {
+  "num": "12",
+  "slug": "picture",
+  "beat": "picture",
+  "name": "Full bleed",
+  "template": "s_picture",
+  "slots": "headline, shot, phase"
+ },
+ {
+  "num": "13",
+  "slug": "formats",
+  "beat": "picture 2",
+  "name": "How it looks",
+  "template": "v_formats",
+  "slots": "creative.line, device, client logo"
+ },
+ {
+  "num": "14",
+  "slug": "specs",
+  "beat": "creative",
+  "name": "Creative and specs",
+  "template": "s_specs",
+  "slots": "formats[]{name, px}, deadlines[], dynamic price"
+ },
+ {
+  "num": "15",
+  "slug": "calendar",
+  "beat": "when",
+  "name": "Flight calendar",
+  "template": "s_calendar",
+  "slots": "phases[], marks[]"
+ },
+ {
+  "num": "16",
+  "slug": "where",
+  "beat": "where",
+  "name": "Network map",
+  "template": "s_where",
+  "slots": "headline, rule, map[]"
+ },
+ {
+  "num": "17",
+  "slug": "closeup",
+  "beat": "close_to",
+  "name": "Close-up map",
+  "template": "s_closeup",
+  "slots": "market, focus{screen, poi}, facts[3]"
+ },
+ {
+  "num": "18",
+  "slug": "poi",
+  "beat": "where",
+  "name": "Points of interest",
+  "template": "s_poi",
+  "slots": "markets[]{screens, poi}, nearest screen, km"
+ },
+ {
+  "num": "19",
+  "slug": "close-to",
+  "beat": "close_to 2",
+  "name": "How close",
+  "template": "s_close_to",
+  "slots": "headline, poi.distance, moment, shot"
+ },
+ {
+  "num": "20",
+  "slug": "sites",
+  "beat": "where 2",
+  "name": "Meet the screens",
+  "template": "s_sites",
+  "slots": "sites[3]{photo, name, market, facts, moment}"
+ },
+ {
+  "num": "21",
+  "slug": "ranking",
+  "beat": "where 3",
+  "name": "Why these screens",
+  "template": "s_ranking",
+  "slots": "screens[]{name, index}"
+ },
+ {
+  "num": "22",
+  "slug": "audience",
+  "beat": "who",
+  "name": "Who passes",
+  "template": "s_audience",
+  "slots": "share range, plan share, markets[3]"
+ },
+ {
+  "num": "23",
+  "slug": "split",
+  "beat": "weight",
+  "name": "Where the money goes",
+  "template": "s_split",
+  "slots": "markets[]{screens, audience, index, net}"
+ },
+ {
+  "num": "24",
+  "slug": "scale",
+  "beat": "where 4",
+  "name": "Scale",
+  "template": "s_scale",
+  "slots": "network_n, screens_n"
+ },
+ {
+  "num": "25",
+  "slug": "when",
+  "beat": "when 2",
+  "name": "When",
+  "template": "s_when",
+  "slots": "headline, phases[], marks[], figures[3]"
+ },
+ {
+  "num": "26",
+  "slug": "weight",
+  "beat": "weight 2",
+  "name": "Weighting",
+  "template": "s_weight",
+  "slots": "headline, weeks[]{spend, traffic}, weighted"
+ },
+ {
+  "num": "27",
+  "slug": "buying",
+  "beat": "how you buy",
+  "name": "How you buy",
+  "template": "s_buying",
+  "slots": "buying_method, dayparts[] (DIB)"
+ },
+ {
+  "num": "28",
+  "slug": "buys",
+  "beat": "buys",
+  "name": "Buys",
+  "template": "s_buys",
+  "slots": "headline, reach, freq, imp, cpm, markets"
+ },
+ {
+  "num": "29",
+  "slug": "options",
+  "beat": "choice",
+  "name": "Options",
+  "template": "s_options",
+  "slots": "options[3]{screens, imp, net}"
+ },
+ {
+  "num": "30",
+  "slug": "also",
+  "beat": "choice",
+  "name": "Also consider",
+  "template": "s_also",
+  "slots": "plan{screens, imp, net}, stretch{adds, screens, imp, net}"
+ },
+ {
+  "num": "31",
+  "slug": "proof",
+  "beat": "proof",
+  "name": "Proof",
+  "template": "v_proof",
+  "slots": "proof{client, figures, delta, why, clearance}"
+ },
+ {
+  "num": "32",
+  "slug": "quote",
+  "beat": "proof 2",
+  "name": "Quote",
+  "template": "v_quote",
+  "slots": "quote, by, clearance"
+ },
+ {
+  "num": "33",
+  "slug": "measure",
+  "beat": "value",
+  "name": "Measurement",
+  "template": "v_measure",
+  "slots": "uplifts[3]{name, price, min reach}, dynamic"
+ },
+ {
+  "num": "34",
+  "slug": "summary",
+  "beat": "summary",
+  "name": "Summary",
+  "template": "s_summary",
+  "slots": "argument, spine[5] | plan, results"
+ },
+ {
+  "num": "35",
+  "slug": "next",
+  "beat": "close_to ask",
+  "name": "Next steps",
+  "template": "v_next",
+  "slots": "steps[5]{title, date, note}"
+ },
+ {
+  "num": "36",
+  "slug": "answer",
+  "beat": "answer",
+  "name": "Answer",
+  "template": "s_answer",
+  "slots": "screen, dates, imp, net, why"
+ },
+ {
+  "num": "37",
+  "slug": "close",
+  "beat": "close",
+  "name": "Close",
+  "template": "s_close",
+  "slots": "title, text, contact, hold_date"
+ },
+ {
+  "num": "A1",
+  "slug": "schedule",
+  "beat": "appendix",
+  "name": "Schedule",
+  "template": "s_schedule",
+  "slots": "screens[]{name, market, index, ap25, imp, net}"
+ },
+ {
+  "num": "A2",
+  "slug": "onepager",
+  "beat": "summary (A4)",
+  "name": "One-pager",
+  "template": "s_onepager",
+  "slots": "playback.tiles, idea_line, shots[3], delivery[4], ask"
+ },
+ {
+  "style_pick": {
+   "E": "pitch, or response with site shots and an idea",
+   "G": "answer, booking, renewal, number-led",
+   "S": "partnership, brand-led pitch"
+  },
+  "rules": [
+   [
+    "One idea per slide",
+    "One headline, one hero, at most one supporting element."
+   ],
+   [
+    "Three figures at most",
+    "More numbers go to the appendix table."
+   ],
+   [
+    "One pink moment",
+    "The figure, bar or word that carries the slide. Nothing else is pink."
+   ],
+   [
+    "Headlines are sentences",
+    "A claim, not a label. Grid: one line. Dark statements: two at most."
+   ],
+   [
+    "Sample flagged once",
+    "In the footer chip, never on every number."
+   ],
+   [
+    "Photos edge to edge or framed",
+    "Full bleed means all four edges. Otherwise a frame from the grid."
+   ],
+   [
+    "PDF-safe",
+    "No masks, blurs or shadows. Photo shades are baked into the pixels."
+   ],
+   [
+    "Tables at the back",
+    "Schedules and rate tables live in the appendix, never mid-story."
+   ]
+  ]
+ }
+]
